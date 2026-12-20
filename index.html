@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo &amp; Signature Resizer – Compress Photos to KB for Online Forms (Free)</title>
+<meta name="description" content="Resize and compress your photo and signature to the exact pixels and KB required by online forms. Free, fast and 100% private – your images never leave your device.">
+<meta name="google-site-verification" content="Du6-SfKVz2ZfBqHjDYd9sJmU2Nj5ArmTosqcLR7eUpI">
+<meta name="theme-color" content="#07070b">
+<meta property="og:title" content="Photo &amp; Signature Resizer">
+<meta property="og:description" content="Set the exact pixels and KB your form needs. Free and 100% private.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('psr_theme'))||'dark'}catch(e){}</script>
+<!-- Google AdSense: paste your script here after approval
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Photo and Signature Resizer home">
+    <img src="icon.svg" alt="" width="38" height="38">
+    <span><b>Photo &amp; Signature</b> <i>Resizer</i></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#tool">Tool</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="top-actions">
+    <button id="installBtn" class="btn ghost small" type="button" hidden>⬇ Install App</button>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle light or dark theme">◐</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">✦ Free · Private · Instant</span>
+    <h1>Perfect photos &amp; signatures,<br><span class="gold">sized for every form.</span></h1>
+    <p class="lead">Enter the exact pixels and KB your application form asks for and we do the rest, right inside your browser. Your images are never uploaded.</p>
+    <ul class="trust">
+      <li>🔒 100% on-device</li><li>⚡ Instant results</li><li>📦 Batch &amp; ZIP</li><li>📴 Works offline</li>
+    </ul>
+  </section>
+
+  <section id="tool" class="card glass tool">
+    <div class="tool-grid">
+      <!-- SETTINGS -->
+      <div class="panel settings">
+        <div class="tabs" role="tablist" aria-label="Quick presets">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="photo" type="button">📷 Photo</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="signature" type="button">✍️ Signature</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="custom" type="button">⚙️ Custom</button>
+        </div>
+
+        <label class="drop" id="drop" tabindex="0">
+          <input type="file" id="file" accept="image/*" multiple hidden>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+          <strong>Tap to choose photos</strong>
+          <span>or drag &amp; drop · paste from clipboard · multiple files supported</span>
+        </label>
+
+        <div class="field">
+          <label for="preset">Popular sizes</label>
+          <div class="row">
+            <select id="preset"></select>
+            <button class="btn ghost small" id="savePreset" type="button">Save as preset</button>
+            <button class="icon-btn" id="delPreset" type="button" hidden aria-label="Delete this preset">🗑</button>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field"><label for="w">Width (px)</label><input id="w" type="number" inputmode="numeric" min="1" max="8000" value="200"></div>
+          <div class="field"><label for="h">Height (px)</label><input id="h" type="number" inputmode="numeric" min="1" max="8000" value="230"></div>
+          <div class="field"><label for="minKB">Min size (KB) <em>optional</em></label><input id="minKB" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+          <div class="field"><label for="maxKB">Max size (KB)</label><input id="maxKB" type="number" inputmode="decimal" min="0" value="50"></div>
+        </div>
+
+        <div class="field">
+          <label>Fit mode</label>
+          <div class="seg" id="fitSeg">
+            <label><input type="radio" name="fit" value="crop" checked><span>Crop</span></label>
+            <label><input type="radio" name="fit" value="stretch"><span>Stretch</span></label>
+            <label><input type="radio" name="fit" value="keep"><span>Keep ratio</span></label>
+            <label><input type="radio" name="fit" value="pad"><span>Pad</span></label>
+          </div>
+          <p class="hint" id="fitHint"></p>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="focusField">
+            <label for="focus">Crop focus</label>
+            <select id="focus">
+              <option value="center">Center</option>
+              <option value="top">Top (best for portraits)</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+          <div class="field"><label for="bg">Background colour</label><input id="bg" type="color" value="#ffffff"></div>
+        </div>
+
+        <div class="field">
+          <label>Output format</label>
+          <div class="seg" id="fmtSeg">
+            <label><input type="radio" name="fmt" value="jpg" checked><span>JPG</span></label>
+            <label><input type="radio" name="fmt" value="webp"><span>WebP</span></label>
+            <label><input type="radio" name="fmt" value="png"><span>PNG</span></label>
+          </div>
+        </div>
+
+        <p class="msg" id="formMsg" hidden></p>
+        <p class="fine">Always match the exact size written in your official notification. Presets are only common defaults.</p>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="panel results">
+        <div class="res-head">
+          <h2>Your images</h2>
+          <div class="res-actions">
+            <button id="zipBtn" class="btn primary small" type="button" hidden>Download all (ZIP)</button>
+            <button id="clearBtn" class="btn ghost small" type="button" hidden>Clear all</button>
+          </div>
+        </div>
+        <p class="summary" id="summary"></p>
+        <div id="empty" class="empty">
+          <div class="empty-ico">🖼️</div>
+          <p>Your processed images will appear here.</p>
+          <small>Perfect for SSC, Railway, Banking, UPSC, NEET, passport and other online forms.</small>
+        </div>
+        <div id="results" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Advertisement"><span>Advertisement</span>
+    <!-- Paste your AdSense <ins class="adsbygoogle"> block here -->
+  </div>
+
+  <section id="features" class="section">
+    <h2 class="sec-title">Everything you need for <span class="gold">form-ready images</span></h2>
+    <div class="features">
+      <article class="feat"><div>🔒</div><h3>Truly private</h3><p>All processing happens in your browser. Your photo and signature never touch a server.</p></article>
+      <article class="feat"><div>🎯</div><h3>Exact KB targeting</h3><p>Smart compression finds the best quality that still fits under your size limit.</p></article>
+      <article class="feat"><div>📐</div><h3>Pixel-perfect sizing</h3><p>Crop, stretch, keep ratio or pad with a background colour to hit the exact dimensions.</p></article>
+      <article class="feat"><div>📦</div><h3>Batch &amp; ZIP</h3><p>Resize many images at once and download them together as one ZIP file.</p></article>
+      <article class="feat"><div>⭐</div><h3>Saved presets</h3><p>Save your favourite sizes once and reuse them for every future form.</p></article>
+      <article class="feat"><div>📲</div><h3>Install as an app</h3><p>Add it to your home screen and keep using it, even without internet.</p></article>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2 class="sec-title">How it works</h2>
+    <ol class="steps">
+      <li><span>1</span><h3>Pick a size</h3><p>Choose Photo or Signature, a popular size, or type your own pixels and KB.</p></li>
+      <li><span>2</span><h3>Add your image</h3><p>Tap to choose, drag &amp; drop, or paste. You can add several at once.</p></li>
+      <li><span>3</span><h3>Download</h3><p>Results update live. Download one by one or everything as a ZIP.</p></li>
+    </ol>
+  </section>
+
+  <section id="faq" class="section">
+    <h2 class="sec-title">Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Is it really free and private?</summary><p>Yes. The tool is free and your images are processed entirely on your own device. Nothing is uploaded or stored on our servers.</p></details>
+      <details><summary>Which size should I choose?</summary><p>Always use the pixel size and KB limit written in your form's official notification. The presets here are only common defaults that you can edit.</p></details>
+      <details><summary>What is the difference between Crop, Stretch, Keep ratio and Pad?</summary><p><b>Crop</b> fills the exact size by trimming edges. <b>Stretch</b> forces the size and may distort. <b>Keep ratio</b> fits inside the box without distortion. <b>Pad</b> keeps the shape and fills the remaining space with a background colour.</p></details>
+      <details><summary>Why is JPG recommended?</summary><p>Most government and exam portals accept JPG, and JPG can be compressed to a target KB. PNG files cannot be shrunk to a specific size.</p></details>
+      <details><summary>What does "Min size" do?</summary><p>Some forms need a minimum file size. For JPG we add harmless padding bytes so the file reaches the minimum without changing how the picture looks.</p></details>
+      <details><summary>My signature looks blurry. What can I do?</summary><p>Very small limits force heavy compression. If the form allows, increase the max KB or the pixel dimensions, and use a dark pen on clean white paper.</p></details>
+      <details><summary>Does it work offline?</summary><p>After your first visit, install the app from your browser menu or the Install button and it keeps working without internet.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <nav><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></nav>
+  <p>© <span id="year"></span> Photo &amp; Signature Resizer. Your images never leave your device.</p>
+</footer>
+
+<dialog id="lightbox" class="lightbox">
+  <div class="lb-bar">
+    <div class="lb-seg" id="lbSeg">
+      <button class="btn small primary" data-v="result" type="button">Result</button>
+      <button class="btn small ghost" data-v="orig" type="button">Original</button>
+    </div>
+    <span id="lbInfo" class="lb-info"></span>
+    <button id="lbClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="lb-body"><img id="lbImg" alt="Preview"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">Please enable JavaScript to use this tool.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
